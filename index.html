@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="Mariana Purba — Mahasiswi Informatika, desainer kreatif, dan seniman nail art dari Medan, Indonesia.">
+<title>Mariana Purba — Mahasiswi Informatika & Desainer Kreatif</title>
+<!-- Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --theme: #f9c8d9;
+    --theme-mid: #f4a8c0;
+    --theme-dark: #c97b97;
+    --bg: #fdfafa;
+    --text: #1a1218;
+    --text-muted: #6b5560;
+    --font-display: Georgia, serif;
+    --font-body: system-ui, -apple-system, sans-serif;
+    --nav-h: 64px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.6s ease, color 0.6s ease; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  body.theme-home    { --theme:#f9c8d9; --theme-mid:#f4a8c0; --theme-dark:#c97b97; --bg:#fdfafa; }
+  body.theme-work    { --theme:#b8e8c8; --theme-mid:#8fd4a8; --theme-dark:#5aaa7a; --bg:#f8fdfa; }
+  body.theme-about   { --theme:#aadcec; --theme-mid:#78c8e0; --theme-dark:#3a9ab8; --bg:#f7fcfd; }
+  body.theme-projects{ --theme:#e8d0f8; --theme-mid:#d0a8f4; --theme-dark:#9a6ad4; --bg:#fcf8ff; }
+  body.theme-contact { --theme:#fde8b8; --theme-mid:#f8d080; --theme-dark:#d4a030; --bg:#fdfbf5; }
+
+  .skip { position:absolute; top:-100px; left:1rem; background:var(--theme); padding:.5rem 1rem; z-index:9999; border-radius:4px; }
+  .skip:focus { top:1rem; }
+
+  header { position:fixed; top:0; left:0; right:0; z-index:100; height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; padding:0 2.5rem; background:transparent; transition: all .3s; }
+  .logo { font-family:var(--font-display); font-size:1rem; font-weight:700; letter-spacing:-.5px; color:var(--text); }
+  .logo span { color:var(--theme-dark); }
+  nav.main-nav { display:flex; align-items:center; gap:2.5rem; }
+  nav.main-nav a { font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text); opacity:.65; transition:opacity .2s; }
+  nav.main-nav a:hover, nav.main-nav a.active { opacity:1; }
+  nav.main-nav a.active { border-bottom:2px solid var(--theme-dark); padding-bottom:2px; }
+  .hire-btn { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--bg); background:var(--text); padding:.55rem 1.2rem; border-radius:2px; transition:background .2s, color .2s; }
+  .hire-btn:hover { background:var(--theme-dark); }
+  .menu-toggle { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:.5rem; }
+  .menu-toggle span { width:24px; height:2px; background:var(--text); display:block; }
+  .mobile-nav { display:none; position:fixed; inset:0; z-index:99; background:var(--bg); flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; padding:2rem; }
+  .mobile-nav.open { display:flex; }
+  .mobile-nav a { font-size:2rem; font-family:var(--font-display); font-weight:700; color:var(--text); opacity:.7; }
+  .mobile-nav a:hover { opacity:1; }
+  .close-nav { position:absolute; top:1.5rem; right:2rem; background:none; border:none; cursor:pointer; color:var(--text); display:flex; align-items:center; justify-content:center; padding:.4rem; }
+
+  .page { display:none; min-height:100vh; }
+  .page.active { display:block; }
+
+  /* ── BLOB PHOTO ── */
+  .blob-wrap {
+    position: relative;
+    width: 460px; height: 460px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .blob-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    animation: blob-morph 8s ease-in-out infinite;
+  }
+  .blob-svg path { fill: var(--theme); transition: fill .6s; }
+  .blob-wrap img {
+    position: relative; z-index: 2;
+    width: 88%; height: 88%; object-fit: cover; object-position: top center;
+    border-radius: 50%;
+    clip-path: url(#blob-clip);
+  }
+  .blob-clip-def { position: absolute; width:0; height:0; }
+
+  @keyframes blob-morph {
+    0%,100% { d: path("M160,20 C220,5 300,60 320,130 C340,200 310,290 250,320 C190,350 100,340 60,280 C20,220 10,140 40,80 C70,20 100,35 160,20Z"); }
+    25% { d: path("M170,15 C240,0 320,70 325,145 C330,220 290,310 225,330 C160,350 75,325 45,260 C15,195 25,110 60,60 C95,10 100,30 170,15Z"); }
+    50% { d: path("M150,25 C215,5 310,55 330,125 C350,195 315,295 248,325 C181,355 90,340 52,272 C14,204 20,118 52,68 C84,18 85,45 150,25Z"); }
+    75% { d: path("M165,18 C228,2 308,65 322,138 C336,211 300,300 238,325 C176,350 88,332 52,268 C16,204 18,118 52,66 C86,14 102,34 165,18Z"); }
+  }
+
+  /* small blob for section heroes */
+  .blob-sm { width:360px; height:360px; }
+  .blob-sm img { width:86%; height:86%; }
+
+  /* ── HERO ── */
+  .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:var(--nav-h) 2.5rem 0; max-width:1200px; margin:0 auto; gap:2rem; }
+  .hero-text { padding-top:3rem; }
+  .hero-eyebrow { font-size:.75rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--theme-dark); margin-bottom:1.5rem; opacity:.8; }
+  .hero h1 { font-family:var(--font-display); font-size:clamp(2.8rem,6vw,5rem); line-height:1.05; letter-spacing:-2px; font-weight:700; color:var(--text); margin-bottom:1.5rem; }
+  .hero h1 strong { color:var(--theme-dark); }
+  .hero p { font-size:1.1rem; line-height:1.7; color:var(--text-muted); max-width:460px; margin-bottom:2.5rem; }
+  .hero-cta { display:inline-flex; align-items:center; gap:.6rem; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text); border-bottom:2px solid var(--theme-dark); padding-bottom:2px; transition:gap .2s; cursor:pointer; }
+  .hero-cta:hover { gap:1rem; }
+  .hero-cta svg { width:18px; height:18px; stroke:var(--theme-dark); stroke-width:2.5; fill:none; }
+  .hero-char { display:flex; justify-content:center; align-items:center; padding-top:2rem; }
+
+  .scroll-hint { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; z-index:10; opacity:1; transition:opacity .4s; pointer-events:none; }
+  .scroll-hint.hidden { opacity:0; }
+  .scroll-word { font-size:.65rem; letter-spacing:.3em; text-transform:uppercase; color:var(--text-muted); writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); }
+  .scroll-line { width:1px; height:60px; background:var(--theme-dark); animation:scrollpulse 2s ease-in-out infinite; }
+  @keyframes scrollpulse { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(.5);opacity:.4} }
+
+  section { max-width:800px; margin:0 auto; padding:7rem 2.5rem 5rem; border-top:1px solid rgba(0,0,0,.08); }
+  section:first-of-type { border-top:none; }
+  .section-eyebrow { font-size:.7rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--theme-dark); margin-bottom:1rem; opacity:.8; }
+  section h2 { font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem); font-weight:700; letter-spacing:-1px; line-height:1.1; margin-bottom:1.5rem; }
+  section h2 strong { color:var(--theme-dark); }
+  section p { font-size:1rem; line-height:1.8; color:var(--text-muted); max-width:640px; margin-bottom:1.2rem; }
+
+  .work-card { background:rgba(0,0,0,.02); border:1px solid rgba(0,0,0,.06); padding:2rem; margin:2rem 0; border-radius:4px; }
+  .work-card h3 { font-family:var(--font-display); font-size:1.4rem; font-weight:700; letter-spacing:-.5px; margin-bottom:.8rem; }
+  .work-card h3 strong { color:var(--theme-dark); }
+  .work-card p { margin:0 0 1.2rem; }
+  .card-link { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border-bottom:2px solid var(--theme-dark); padding-bottom:2px; color:var(--text); transition:gap .2s; }
+  .card-link:hover { gap:.8rem; }
+  .card-link svg { width:14px; height:14px; stroke:var(--theme-dark); stroke-width:2.5; fill:none; }
+
+  .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem; }
+  .skill-name { font-size:.85rem; font-weight:700; margin-bottom:.5rem; letter-spacing:.03em; }
+  .skill-bar { height:3px; background:rgba(0,0,0,.08); border-radius:2px; overflow:hidden; }
+  .skill-fill { height:100%; background:var(--theme-dark); border-radius:2px; transform:scaleX(0); transform-origin:left; transition:transform 1s ease; }
+
+  /* ── TIMELINE ── */
+  .timeline { margin:2rem 0; }
+  .tl-item { display:flex; gap:2rem; margin-bottom:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(0,0,0,.06); }
+  .tl-item:last-child { border-bottom:none; }
+  .tl-year { font-size:.75rem; font-weight:700; letter-spacing:.1em; color:var(--theme-dark); min-width:80px; padding-top:.2rem; }
+  .tl-info { flex:1; }
+  .tl-info h4 { font-family:var(--font-display); font-size:1.1rem; font-weight:700; margin-bottom:.3rem; }
+  .tl-info p { font-size:.9rem; line-height:1.6; margin:0 0 1rem; }
+
+  /* Photo slots for timeline — polaroid style */
+  .tl-photos { display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:1.6rem; padding:.5rem 0 1rem; }
+  .tl-photo-slot {
+    width:168px;
+    background:#fff;
+    border-radius:3px;
+    padding:.7rem .7rem 1.6rem;
+    box-shadow:0 10px 24px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08);
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    transform:rotate(-3deg);
+  }
+  .tl-photos label.tl-photo-slot:nth-child(2n) { transform:rotate(2.5deg); }
+  .tl-photos label.tl-photo-slot:nth-child(3n) { transform:rotate(-1.5deg); }
+  .tl-photo-slot:hover {
+    transform:rotate(0deg) translateY(-6px) scale(1.04);
+    box-shadow:0 18px 34px rgba(0,0,0,.22), 0 4px 10px rgba(0,0,0,.1);
+    z-index:5;
+  }
+  .tl-photo-slot .tl-photo-frame {
+    width:100%; aspect-ratio:1/1;
+    border-radius:1px;
+    overflow:hidden;
+    background:var(--theme);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--theme-dark); text-align:center; line-height:1.3;
+  }
+  .tl-photo-slot .tl-photo-frame svg { width:34%; height:34%; stroke:var(--theme-dark); stroke-width:1.6; fill:none; opacity:.55; }
+  .tl-photo-slot img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.04) contrast(1.02); }
+  .tl-photo-slot input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .tl-photo-caption { display:block; margin-top:.55rem; font-family:Georgia, serif; font-size:.68rem; color:var(--text-muted); text-align:center; }
+  .tl-memory-label { font-size:.55rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--theme-dark); margin-top:.4rem; opacity:.7; }
+
+  /* ── CERTIFICATE CARDS ── */
+  .cert-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+  .cert-card {
+    border:1px solid rgba(0,0,0,.07); border-radius:6px; padding:1.2rem 1.4rem;
+    cursor:pointer; transition:background .2s, border-color .2s, transform .15s;
+    display:flex; align-items:center; gap:1rem;
+    background: white;
+  }
+  .cert-card:hover { background:var(--theme); border-color:var(--theme-mid); transform:translateY(-2px); }
+  .cert-icon { width:40px; height:40px; background:var(--theme); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .cert-icon svg { width:18px; height:18px; stroke:var(--theme-dark); stroke-width:2; fill:none; }
+  .cert-body { flex:1; }
+  .cert-issuer { font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--theme-dark); margin-bottom:.2rem; }
+  .cert-name { font-size:.85rem; font-weight:700; line-height:1.3; }
+  .cert-badge { font-size:.6rem; background:var(--theme); color:var(--theme-dark); padding:.2rem .5rem; border-radius:2px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-top:.3rem; display:inline-block; }
+  .cert-file-hint { display:flex; align-items:center; gap:.35rem; font-size:.62rem; color:var(--text-muted); margin-top:.45rem; font-family:'SFMono-Regular', Consolas, monospace; opacity:.85; }
+  .cert-file-hint svg { width:12px; height:12px; stroke:var(--text-muted); stroke-width:2; fill:none; flex-shrink:0; }
+
+  /* Modal cert content */
+  .cert-modal-body { text-align:center; padding:1rem 0; }
+  .cert-modal-img { width:100%; border-radius:8px; border:1px solid rgba(0,0,0,.1); }
+  .cert-placeholder { background:linear-gradient(135deg, var(--theme) 0%, var(--theme-mid) 100%); border-radius:8px; padding:3rem 2rem; text-align:center; }
+  .cert-placeholder .cert-placeholder-icon { width:64px; height:64px; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.5); border-radius:50%; }
+  .cert-placeholder .cert-placeholder-icon svg { width:30px; height:30px; stroke:var(--theme-dark); stroke-width:1.8; fill:none; }
+  .cert-placeholder h3 { font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--text); margin-bottom:.5rem; }
+  .cert-placeholder p { color:var(--text-muted); font-size:.9rem; }
+  .cert-placeholder-filename { display:inline-flex; align-items:center; gap:.4rem; margin-top:1.2rem; padding:.5rem 1rem; background:rgba(255,255,255,.7); border-radius:5px; font-size:.78rem; color:var(--text); border:1px dashed var(--theme-dark); }
+  .cert-placeholder-filename svg { width:14px; height:14px; stroke:var(--theme-dark); stroke-width:2; fill:none; flex-shrink:0; }
+  .cert-placeholder-filename code { font-weight:700; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem; }
+  .proj-card { border:1px solid rgba(0,0,0,.07); border-radius:4px; overflow:hidden; transition:transform .2s, box-shadow .2s; }
+  .proj-card:hover { transform:translateY(-4px); box-shadow:0 8px 30px rgba(0,0,0,.08); }
+  .proj-img { aspect-ratio:16/9; overflow:hidden; background:var(--theme); }
+  .proj-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+  .proj-card:hover .proj-img img { transform:scale(1.05); }
+  .proj-body { padding:1.2rem; }
+  .proj-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem; }
+  .proj-tag { font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:var(--theme); color:var(--theme-dark); padding:.25rem .6rem; border-radius:2px; }
+  .proj-body h3 { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:.4rem; }
+  .proj-body p { font-size:.85rem; line-height:1.6; color:var(--text-muted); margin-bottom:.8rem; }
+  .proj-links { display:flex; gap:1rem; }
+  .proj-links a { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--theme-dark); border-bottom:1px solid var(--theme-dark); padding-bottom:1px; }
+
+  /* ── CONTACT ── */
+  .contact-list { margin:2rem 0; display:flex; flex-direction:column; gap:1.5rem; }
+  .contact-item { display:flex; align-items:center; gap:1.2rem; padding:1.2rem 1.5rem; border:1px solid rgba(0,0,0,.07); border-radius:4px; transition:background .2s, border-color .2s; text-decoration:none; color:var(--text); }
+  .contact-item:hover { background:var(--theme); border-color:var(--theme-mid); }
+  .contact-icon { width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--theme); border-radius:50%; flex-shrink:0; }
+  .contact-icon svg { width:18px; height:18px; stroke:var(--theme-dark); stroke-width:2; fill:none; }
+  .contact-label { font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--theme-dark); margin-bottom:.2rem; }
+  .contact-value { font-size:.95rem; font-weight:600; }
+
+  footer { max-width:800px; margin:0 auto; padding:3rem 2.5rem; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(0,0,0,.08); font-size:.8rem; color:var(--text-muted); }
+  .footer-social { display:flex; gap:1.2rem; }
+  .footer-social a { opacity:.6; transition:opacity .2s; }
+  .footer-social a:hover { opacity:1; }
+  .footer-social svg { width:16px; height:16px; stroke:var(--text); stroke-width:2; fill:none; }
+  .theme-strip { position:fixed; top:var(--nav-h); left:0; right:0; height:3px; background:var(--theme-dark); z-index:99; transform:scaleX(0); transform-origin:left; transition:transform .3s ease, background .6s; }
+
+  .fade-in { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* memory style label */
+  .memory-stamp { display:inline-flex; align-items:center; font-family:Georgia, serif; font-size:.7rem; color:var(--theme-dark); border:1.5px solid var(--theme-mid); border-radius:3px; padding:.15rem .5rem; margin-bottom:.6rem; letter-spacing:.08em; opacity:.8; transform:rotate(-1deg); }
+
+  @media(max-width:768px) {
+    .hero { grid-template-columns:1fr; padding-top:calc(var(--nav-h)+1rem); text-align:center; }
+    .hero-char { order:-1; }
+    .hero p { margin-left:auto; margin-right:auto; }
+    nav.main-nav, .hire-btn { display:none; }
+    .menu-toggle { display:flex; }
+    .skills-grid, .projects-grid, .cert-grid { grid-template-columns:1fr; }
+    footer { flex-direction:column; gap:1rem; text-align:center; }
+    .blob-wrap { width: 280px; height: 280px; }
+    .blob-sm { width: 240px; height: 240px; }
+    .tl-item { flex-direction:column; gap:1rem; }
+    .tl-photo-slot { width:128px; }
+    .tl-photos { gap:1.2rem; justify-content:center; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body class="theme-home">
+
+<a href="#main-content" class="skip">Lewati ke Konten Utama</a>
+<div class="theme-strip" id="progressBar"></div>
+
+<header id="site-header">
+  <a class="logo" href="#" onclick="showPage('home')"><span>Mariana</span> Purba</a>
+  <nav class="main-nav" aria-label="Navigasi utama">
+    <a href="#" onclick="showPage('home')" data-page="home" class="active">Beranda</a>
+    <a href="#" onclick="showPage('work')" data-page="work">Karya</a>
+    <a href="#" onclick="showPage('about')" data-page="about">Tentang</a>
+    <a href="#" onclick="showPage('projects')" data-page="projects">Proyek</a>
+    <a href="#" onclick="showPage('contact')" data-page="contact">Kontak</a>
+  </nav>
+  <a class="hire-btn" href="https://wa.me/6283891972770" target="_blank" rel="noopener">
+    Hire me
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <button class="menu-toggle" aria-label="Buka menu" onclick="openMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile">
+  <button class="close-nav" onclick="closeMenu()" aria-label="Tutup menu"><svg viewBox="0 0 24 24" width="28" height="28" style="stroke:currentColor;stroke-width:2;fill:none"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <a href="#" onclick="showPage('home');closeMenu()">Beranda</a>
+  <a href="#" onclick="showPage('work');closeMenu()">Karya</a>
+  <a href="#" onclick="showPage('about');closeMenu()">Tentang</a>
+  <a href="#" onclick="showPage('projects');closeMenu()">Proyek</a>
+  <a href="#" onclick="showPage('contact');closeMenu()">Kontak</a>
+  <a class="hire-btn" href="https://wa.me/6283891972770" target="_blank" style="margin-top:1rem">Hire me</a>
+</nav>
+
+<div class="scroll-hint" id="scrollHint">
+  <span class="scroll-word">S c r o l l</span>
+  <div class="scroll-line"></div>
+</div>
+
+<!-- SVG clip definitions for blob -->
+<svg class="blob-clip-def" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="blob-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0.47,0.06 C0.65,0.01 0.88,0.18 0.94,0.38 C1.0,0.59 0.91,0.85 0.74,0.94 C0.56,1.03 0.29,1.0 0.18,0.82 C0.06,0.65 0.03,0.41 0.12,0.24 C0.21,0.06 0.29,0.11 0.47,0.06Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- ═══ PAGE: BERANDA ═══ -->
+<main id="main-content">
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow fade-in">Informatika · Desain · Seni</p>
+      <h1 class="fade-in">Halo, nama<br>saya<br><strong>Mariana.</strong></h1>
+      <p class="fade-in">Saya adalah <strong>mahasiswi informatika</strong> dan <strong>desainer kreatif</strong> dari Medan, Indonesia — membangun pengalaman digital yang bermakna dengan penuh dedikasi.</p>
+      <a class="hero-cta fade-in" href="#" onclick="showPage('work')">
+        Pendekatan Saya
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-char fade-in" aria-hidden="true">
+      <div class="blob-wrap">
+        <svg class="blob-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <path d="M160,20 C220,5 300,60 320,130 C340,200 310,290 250,320 C190,350 100,340 60,280 C20,220 10,140 40,80 C70,20 100,35 160,20Z">
+            <animate attributeName="d" dur="8s" repeatCount="indefinite"
+              values="M160,20 C220,5 300,60 320,130 C340,200 310,290 250,320 C190,350 100,340 60,280 C20,220 10,140 40,80 C70,20 100,35 160,20Z;
+                      M170,15 C240,0 320,70 325,145 C330,220 290,310 225,330 C160,350 75,325 45,260 C15,195 25,110 60,60 C95,10 100,30 170,15Z;
+                      M150,25 C215,5 310,55 330,125 C350,195 315,295 248,325 C181,355 90,340 52,272 C14,204 20,118 52,68 C84,18 85,45 150,25Z;
+                      M165,18 C228,2 308,65 322,138 C336,211 300,300 238,325 C176,350 88,332 52,268 C16,204 18,118 52,66 C86,14 102,34 165,18Z;
+                      M160,20 C220,5 300,60 320,130 C340,200 310,290 250,320 C190,350 100,340 60,280 C20,220 10,140 40,80 C70,20 100,35 160,20Z"
+              calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          </path>
+        </svg>
+        <img src="profile.jpeg">
+        </div>
+    </div>
+  </div>
+
+  <section class="fade-in">
+    <p class="section-eyebrow">Yang Saya Lakukan</p>
+    <h2>Mari Bekerja <strong>Bersama.</strong></h2>
+    <p>Saya adalah mahasiswi informatika di Universitas Satya Terra Bhinneka, Medan. Dari desain UI/UX hingga pengembangan front-end, analisis data hingga karya visual kreatif — saya siap membantu mewujudkan ide dengan penuh perhatian dan dedikasi.</p>
+    <p>Latar belakang kreatif saya mencakup dua tahun sebagai guru seni dan pengalaman berkelanjutan sebagai <strong>seniman nail art freelance</strong> — bukti nyata bahwa saya sangat memperhatikan detail yang menjadikan sesuatu benar-benar bermakna.</p>
+    <a class="card-link" href="#" onclick="showPage('work')">
+      Pendekatan Saya
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <section class="fade-in">
+    <p class="section-eyebrow">Proyek & Portofolio</p>
+    <h2>Yang Telah Saya <strong>Kerjakan.</strong></h2>
+
+    <div class="work-card">
+      <h3>Website <strong>LearnSphere</strong></h3>
+      <p>Platform pembelajaran online berbasis AI yang dibangun untuk kompetisi COMFTIK Nasional 2025. Mengeksplorasi bagaimana teknologi dapat menjadikan pendidikan lebih menarik dan mudah diakses oleh semua kalangan.</p>
+      <a class="card-link" href="https://marianapurba2005-cmd.github.io/LearnSphere-Study-with-Ai/" target="_blank" rel="noopener">
+        Lihat Proyek <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="work-card">
+      <h3>Buku Tamu <strong>Orangutan</strong></h3>
+      <p>Aplikasi buku tamu digital untuk program konservasi orangutan — memadukan teknologi yang bermakna dengan dampak positif yang nyata bagi lingkungan.</p>
+      <a class="card-link" href="https://marianapurba2005-cmd.github.io/digitalGuestOrangutan/" target="_blank" rel="noopener">
+        Lihat Proyek <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="work-card">
+      <h3>Desain <strong>UI/UX Figma</strong></h3>
+      <p>Prototipe UI/UX lengkap untuk aplikasi Buku Tamu Orangutan, dirancang di Figma dengan perhatian penuh terhadap alur pengguna, aksesibilitas, dan konsistensi visual.</p>
+      <a class="card-link" href="https://www.figma.com/design/LwxZjfknFT5swmkCEguqIQ/" target="_blank" rel="noopener">
+        Lihat Desain <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026. Dibuat di Medan, Indonesia.</span>
+    <div class="footer-social">
+      <a href="https://github.com/marianapurba2005-cmd" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+      <a href="https://www.instagram.com/marmaria_24" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="https://wa.me/6283891972770" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ PAGE: KARYA ═══ -->
+<div class="page" id="page-work">
+  <div class="hero" style="grid-template-columns:1fr 1fr;">
+    <div class="hero-text">
+      <p class="hero-eyebrow fade-in">Pendekatan Saya</p>
+      <h1 class="fade-in">Tentang <strong>Karya Saya.</strong></h1>
+      <p class="fade-in" style="max-width:580px">Saya bekerja bersama individu-individu yang berpikiran maju untuk merancang dan membangun <strong>pengalaman digital yang interaktif dan estetis</strong>. Dari proyek akademik hingga karya kreatif freelance, saya berdedikasi untuk menjadikan setiap elemen desain bermakna.</p>
+    </div>
+    <div class="hero-char fade-in">
+      <div class="blob-wrap blob-sm">
+        <svg class="blob-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <path fill="var(--theme)">
+            <animate attributeName="d" dur="10s" repeatCount="indefinite"
+              values="M155,22 C215,5 298,62 318,132 C338,202 308,290 248,320 C188,350 98,342 58,280 C18,218 12,138 42,80 C72,22 95,39 155,22Z;
+                      M168,18 C235,2 316,68 322,142 C328,216 292,308 228,330 C164,352 78,328 48,264 C18,200 22,114 58,64 C94,14 101,34 168,18Z;
+                      M155,22 C215,5 298,62 318,132 C338,202 308,290 248,320 C188,350 98,342 58,280 C18,218 12,138 42,80 C72,22 95,39 155,22Z"
+              calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          </path>
+        </svg>
+        <img src="profil2.jpg" alt="">
+    </div>
+    </div>
+  </div>
+
+  <section class="fade-in">
+    <h2>Desain yang <strong>Penuh Pertimbangan.</strong></h2>
+    <p>Tidak ada dua proyek yang sama. Saya mengambil pendekatan yang matang untuk setiap brief, berfokus pada karya yang terasa disengaja, mudah diakses, dan konsisten secara visual. Baik itu website, prototipe Figma, maupun desain nail art — saya selalu bertanya: <em>apakah ini sudah terasa tepat?</em></p>
+    <p>Latar belakang saya dalam mengajar seni dan desain kreatif menjadikan saya secara alami selalu memikirkan pengguna akhir. Bagaimana perasaan mereka? Apa yang akan mereka pahami? Setiap keputusan yang saya buat berpijak pada pertanyaan tersebut.</p>
+  </section>
+
+  <section class="fade-in">
+    <h2>Bercerita Secara <strong>Visual.</strong></h2>
+    <p>Saya percaya bahwa estetika dan fungsi bukanlah hal yang bertentangan — keduanya saling memperkuat. Detail yang menghidupkan sebuah desain — jarak, warna, micro-interaction — menciptakan antarmuka yang terasa logis sekaligus menyenangkan digunakan.</p>
+    <p>Baik itu hover state yang halus maupun palet warna yang dipilih dengan cermat, desain yang baik mampu berkomunikasi tanpa kata-kata. Kepekaan itulah yang saya bawa ke setiap proyek yang saya kerjakan.</p>
+  </section>
+
+  <section class="fade-in">
+    <h2>Keahlian & <strong>Alat.</strong></h2>
+    <p>Berikut adalah gambaran jujur mengenai posisi saya saat ini — serta ke mana saya sedang berkembang.</p>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-name">Menggambar / Seni</div><div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div></div>
+      <div class="skill-item"><div class="skill-name">Analisis Data</div><div class="skill-bar"><div class="skill-fill" data-width="60%"></div></div></div>
+      <div class="skill-item"><div class="skill-name">HTML</div><div class="skill-bar"><div class="skill-fill" data-width="40%"></div></div></div>
+      <div class="skill-item"><div class="skill-name">CSS</div><div class="skill-bar"><div class="skill-fill" data-width="40%"></div></div></div>
+      <div class="skill-item"><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" data-width="35%"></div></div></div>
+      <div class="skill-item"><div class="skill-name">Bahasa Inggris</div><div class="skill-bar"><div class="skill-fill" data-width="55%"></div></div></div>
+    </div>
+    <br>
+    <p style="margin-top:1rem"><strong>Alat:</strong> Figma · Excel · GitHub · VS Code · Canva</p>
+  </section>
+
+  <section class="fade-in">
+    <h2>Mari Membangun Sesuatu <strong>Bersama.</strong></h2>
+    <p>Saya saat ini terbuka untuk kolaborasi, magang, dan proyek kreatif. Apabila Anda mencari seseorang yang memiliki rasa ingin tahu teknis tinggi sekaligus kepekaan desain yang kuat, mari kita berdiskusi.</p>
+    <a class="card-link" href="https://wa.me/6283891972770" target="_blank" rel="noopener">
+      Hubungi Saya <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <footer>
+    <span>© 2026. Dibuat di Medan, Indonesia.</span>
+    <div class="footer-social">
+      <a href="https://github.com/marianapurba2005-cmd" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+      <a href="https://www.instagram.com/marmaria_24" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ PAGE: TENTANG ═══ -->
+<div class="page" id="page-about">
+  <div class="hero" style="grid-template-columns:1fr 1fr;">
+    <div class="hero-text">
+      <p class="hero-eyebrow fade-in">Tentang Saya</p>
+      <h1 class="fade-in">Mengenal <strong>Saya.</strong></h1>
+      <p class="fade-in" style="max-width:580px">Saya adalah seorang <strong>desainer</strong>, <strong>developer</strong>, dan <strong>seniman</strong> yang telah mengeksplorasi kreativitas sejak kecil. Saya berspesialisasi dalam desain visual, pengembangan front-end, dan segala hal yang berada di persimpangan antara seni dan teknologi.</p>
+    </div>
+    <div class="hero-char fade-in">
+      <div class="blob-wrap blob-sm">
+        <svg class="blob-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <path fill="var(--theme)">
+            <animate attributeName="d" dur="9s" repeatCount="indefinite"
+              values="M162,22 C218,6 302,58 318,130 C334,202 306,292 244,320 C182,348 96,340 58,278 C20,216 14,134 44,78 C74,22 106,38 162,22Z;
+                      M172,16 C232,0 318,64 326,140 C334,216 296,308 232,330 C168,352 80,330 50,264 C20,198 24,112 62,62 C100,12 112,32 172,16Z;
+                      M162,22 C218,6 302,58 318,130 C334,202 306,292 244,320 C182,348 96,340 58,278 C20,216 14,134 44,78 C74,22 106,38 162,22Z"
+              calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          </path>
+        </svg>
+        <img src="education cover.jpg" alt="">
+        </div>
+    </div>
+  </div>
+
+  <section class="fade-in">
+    <p>Tumbuh besar di Medan, Sumatera Utara, saya selalu tertarik pada warna, pola, dan cara sesuatu ditampilkan secara visual. Di saat tidak melukis atau menggambar, saya belajar secara mandiri cara kerja komputer. Banyak hal telah berubah sejak saat itu — namun rasa ingin tahu yang sama terus mendorong segala hal yang saya lakukan hingga hari ini.</p>
+    <p>Dari tahun 2022 hingga 2024, saya bekerja sebagai <strong>guru seni di GlobalArt</strong>, membimbing anak-anak untuk mengekspresikan diri melalui kreativitas visual. Pengalaman tersebut mengajarkan saya tentang kesabaran, komunikasi, dan cara menerjemahkan ide-ide kompleks menjadi sesuatu yang dapat dipahami oleh semua kalangan.</p>
+    <p>Sejak tahun 2023, saya juga berkarier sebagai <strong>seniman nail art freelance</strong> — menyalurkan kecintaan pada detail dan desain ke dalam karya seni kecil yang penuh ketelitian. Saat ini, saya sedang menempuh studi Informatika di <strong>Universitas Satya Terra Bhinneka</strong>, membangun kompetensi teknis sambil tetap mempertahankan kepekaan yang menjadikan desain terasa lebih manusiawi.</p>
+  </section>
+
+  <section class="fade-in">
+    <h2>Perjalanan <strong>Pengalaman.</strong></h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-year">2022–2024</div>
+        <div class="tl-info">
+          <div class="memory-stamp"><svg viewBox="0 0 24 24" width="12" height="12" style="vertical-align:-1px;margin-right:.3em;stroke:var(--theme-dark);stroke-width:2;fill:none;display:inline-block"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>kenangan berharga</div>
+          <h4>Guru Seni — GlobalArt</h4>
+          <p>Membimbing anak-anak dalam ekspresi visual kreatif melalui program seni yang terstruktur. Mengembangkan kurikulum, mengelola kelas, serta menumbuhkan kreativitas pada generasi muda.</p>
+          <div class="tl-photos">
+            <label class="tl-photo-slot" title="GlobalArt national competition">
+              <div class="tl-photo-frame"><img src="WhatsApp Image 2026-06-09 at 00.38.36.jpeg" alt=""></div>
+              <span class="tl-photo-caption">Kompetisi Nasional</span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto kenangan">
+              <div class="tl-photo-frame"><img src="with gavyn.jpeg" alt=""></div>
+              <span class="tl-photo-caption">Bersama Gavyn</span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto kenangan">
+              <div class="tl-photo-frame"><img src="with philbert.jpg" alt=""></div>
+              <span class="tl-photo-caption">Bersama Philbert</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2023–Kini</div>
+        <div class="tl-info">
+          <div class="memory-stamp"><svg viewBox="0 0 24 24" width="12" height="12" style="vertical-align:-1px;margin-right:.3em;stroke:var(--theme-dark);stroke-width:2;fill:none;display:inline-block"><path d="M13 2L3 14h7l-1 8 11-12h-7l1-8z"/></svg>masih berlangsung</div>
+          <h4>Seniman Nail Art Freelance</h4>
+          <p>Menghadirkan desain nail art yang detail dan artistik untuk para klien — mulai dari gaya minimalis hingga hand-painted yang kompleks. Setiap desain merupakan karya seni kecil yang dapat dikenakan.</p>
+          <div class="tl-photos">
+            <label class="tl-photo-slot" title="Tambah foto karya">
+              <div class="tl-photo-frame"><img src="kuku audy.jpg" alt=""></div>
+              <span class="tl-photo-caption">Karya — Audy</span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto karya">
+              <div class="tl-photo-frame"><img src="kuku audy2.jpg" alt=""></div>
+              <span class="tl-photo-caption">Karya — Audy</span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto karya">
+              <div class="tl-photo-frame"><img src="kuku lime.jpg" alt=""></div>
+              <span class="tl-photo-caption">Karya — Lime</span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto karya">
+              <div class="tl-photo-frame"><img src="kuku sri.jpg" alt=""></div>
+              <span class="tl-photo-caption">Karya — Sri</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2025–Kini</div>
+        <div class="tl-info">
+          <div class="memory-stamp"><svg viewBox="0 0 24 24" width="12" height="12" style="vertical-align:-1px;margin-right:.3em;stroke:var(--theme-dark);stroke-width:2;fill:none;display:inline-block"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>semester awal</div>
+          <h4>Mahasiswi Informatika — Universitas Satya Terra Bhinneka</h4>
+          <p>Mempelajari fundamental ilmu komputer, pengembangan web, analisis data, dan desain UI/UX. Saat ini menjalani tahun pertama perkuliahan dengan penuh antusias dan menikmati setiap tantangan yang ada.</p>
+          <div class="tl-photos">
+            <label class="tl-photo-slot" title="Tambah foto kampus">
+              <input type="file" accept="image/*" onchange="loadPhotoSlot(this)" style="display:none">
+              <div class="tl-photo-frame">
+                <img src="Fieldtrip Orangutan Haven.jpg" alt="">
+              </div>
+              <span class="tl-photo-caption"></span>
+            </label>
+            <label class="tl-photo-slot" title="Tambah foto kampus">
+              <span class="tl-photo-caption"><img src="Gak jadi presentasi.jpg" alt=""></span>
+            </label>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="fade-in">
+    <h2>Riwayat <strong>Pendidikan.</strong></h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">2011–2017</div><div class="tl-info"><h4>SD Swasta Katolik St. Ignatius Medan</h4></div></div>
+      <div class="tl-item"><div class="tl-year">2017–2020</div><div class="tl-info"><h4>SMP Swasta Katolik St. Ignatius Medan</h4></div></div>
+      <div class="tl-item"><div class="tl-year">2020–2023</div><div class="tl-info"><h4>SMK Negeri 9 Medan</h4></div></div>
+      <div class="tl-item"><div class="tl-year">2025–Kini</div><div class="tl-info"><h4>Universitas Satya Terra Bhinneka</h4><p>Program Studi Informatika</p></div></div>
+    </div>
+  </section>
+
+  <section class="fade-in">
+    <h2>Sertifikat & <strong>Prestasi.</strong></h2>
+    <p style="margin-bottom:.5rem;font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:.4rem;">
+      <svg viewBox="0 0 24 24" width="14" height="14" style="stroke:var(--theme-dark);stroke-width:2;fill:none;flex-shrink:0"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      Klik kartu untuk melihat sertifikat.
+    </p>
+    <div class="cert-grid">
+      <div class="cert-card" onclick="showCert('microsoft')" data-bs-toggle="modal" data-bs-target="#certModal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="cert-body">
+          <div class="cert-issuer">Microsoft</div>
+          <div class="cert-name">Microsoft Office Specialist Excel 2019</div>
+          <span class="cert-badge">Lihat Sertifikat</span>
+          <div class="cert-file-hint"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><img src="micrsoft.jpeg" alt=""></div>
+        </div>
+      </div>
+      <div class="cert-card" onclick="showCert('sdg1')" data-bs-toggle="modal" data-bs-target="#certModal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+        <div class="cert-body">
+          <div class="cert-issuer">SDG Academy Indonesia</div>
+          <div class="cert-name">SDG's Keragaman Sosial</div>
+          <span class="cert-badge">Lihat Sertifikat</span>
+          <div class="cert-file-hint"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><img src="ESD SErifikat.jpeg" alt=""></div>
+        </div>
+      </div>
+      <div class="cert-card" onclick="showCert('sdg2')" data-bs-toggle="modal" data-bs-target="#certModal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <div class="cert-body">
+          <div class="cert-issuer">SDG Academy Indonesia</div>
+          <div class="cert-name">SDG's Kualitas Pendidikan</div>
+          <span class="cert-badge">Lihat Sertifikat</span>
+          <div class="cert-file-hint"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><img src="ESD Sertifikat 2.jpeg" alt=""></div>
+        </div>
+      </div>
+      <div class="cert-card" onclick="showCert('speaking')" data-bs-toggle="modal" data-bs-target="#certModal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="cert-body">
+          <div class="cert-issuer">PT. Bicara Official Indonesia</div>
+          <div class="cert-name">Young Speaker International & National</div>
+          <span class="cert-badge">Lihat Sertifikat</span>
+          <div class="cert-file-hint"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><img src="speaking 3.jpeg" alt=""></div>
+        </div>
+      </div>
+      <div class="cert-card" onclick="showCert('comftik')" data-bs-toggle="modal" data-bs-target="#certModal">
+        <div class="cert-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg></div>
+        <div class="cert-body">
+          <div class="cert-issuer">COMFTIK 2025</div>
+          <div class="cert-name">Finalis 5 Terbaik COMFTIK — Universitas Satya Terra Bhinneka</div>
+          <span class="cert-badge">Lihat Sertifikat</span>
+          <div class="cert-file-hint"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> <img src="sertifikat 5 terbaik.jpeg" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap Certificate Modal -->
+  <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="border-radius:12px;border:none;overflow:hidden;">
+        <div class="modal-header" style="background:var(--theme);border:none;">
+          <h5 class="modal-title" id="certModalLabel" style="font-family:Georgia,serif;font-weight:700;color:var(--text);">Sertifikat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body cert-modal-body" id="certModalBody">
+          <!-- content injected by JS -->
+        </div>
+        <div class="modal-footer" style="border:none;background:var(--bg);">
+          <label class="btn btn-sm" style="background:var(--theme-dark);color:white;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;">
+            <svg viewBox="0 0 24 24" width="14" height="14" style="stroke:white;stroke-width:2;fill:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Unggah Sertifikat
+            <input type="file" accept="image/*" onchange="uploadCertPhoto(this)" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026. Dibuat di Medan, Indonesia.</span>
+    <div class="footer-social">
+      <a href="https://github.com/marianapurba2005-cmd" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+      <a href="https://www.instagram.com/marmaria_24" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ PAGE: PROYEK ═══ -->
+<div class="page" id="page-projects">
+  <div class="hero" style="grid-template-columns:1fr 1fr;">
+    <div class="hero-text">
+      <p class="hero-eyebrow fade-in">Portofolio</p>
+      <h1 class="fade-in">Proyek <strong>Saya.</strong></h1>
+      <p class="fade-in" style="max-width:580px">Kumpulan karya yang telah saya bangun, rancang, dan eksplorasi — mulai dari website kompetisi hingga prototipe UI/UX dan eksperimen digital kreatif.</p>
+    </div>
+    <div class="hero-char fade-in">
+      <div class="blob-wrap blob-sm">
+        <svg class="blob-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <path fill="var(--theme)">
+            <animate attributeName="d" dur="11s" repeatCount="indefinite"
+              values="M158,24 C216,8 300,60 320,132 C340,204 308,290 246,320 C184,350 96,342 58,280 C20,218 12,136 42,78 C72,20 100,40 158,24Z;
+                      M166,20 C226,4 312,62 326,136 C340,210 304,296 240,322 C176,348 88,336 52,272 C16,208 18,124 52,72 C86,20 106,36 166,20Z;
+                      M158,24 C216,8 300,60 320,132 C340,204 308,290 246,320 C184,350 96,342 58,280 C20,218 12,136 42,78 C72,20 100,40 158,24Z"
+              calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          </path>
+        </svg>
+        <img src="profil 3.jpg" alt="">
+    </div>
+    </div>
+  </div>
+
+  <section class="fade-in">
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-img"><img src="https://marianapurba2005-cmd.github.io/Portofolio-Mariana-Purba/learnsphere.png" alt="LearnSphere Website" loading="lazy"></div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span></div>
+          <h3>Website LearnSphere</h3>
+          <p>Platform pembelajaran online berbasis AI untuk COMFTIK Nasional 2025.</p>
+          <div class="proj-links">
+            <a href="https://github.com/marianapurba2005-cmd/LearnSphere-Study-with-Ai" target="_blank">GitHub</a>
+            <a href="https://marianapurba2005-cmd.github.io/LearnSphere-Study-with-Ai/" target="_blank">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img"><img src="https://marianapurba2005-cmd.github.io/Portofolio-Mariana-Purba/buku tamu.png" alt="Buku Tamu Orangutan" loading="lazy"></div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span></div>
+          <h3>Buku Tamu Orangutan</h3>
+          <p>Buku tamu digital untuk program konservasi orangutan berbasis web.</p>
+          <div class="proj-links">
+            <a href="https://github.com/marianapurba2005-cmd/digitalGuestOrangutan" target="_blank">GitHub</a>
+            <a href="https://marianapurba2005-cmd.github.io/digitalGuestOrangutan/" target="_blank">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img"><img src="https://marianapurba2005-cmd.github.io/Portofolio-Mariana-Purba/figma.jpg" alt="Figma Design" loading="lazy"></div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="proj-tag">Figma</span><span class="proj-tag">UI/UX</span></div>
+          <h3>Figma — Buku Tamu Orangutan</h3>
+          <p>Prototipe UI/UX lengkap dengan perhatian penuh terhadap alur dan pengalaman pengguna.</p>
+          <div class="proj-links">
+            <a href="https://github.com/marianapurba2005-cmd/buku-tamu-orangutan-figma" target="_blank">GitHub</a>
+            <a href="https://www.figma.com/design/LwxZjfknFT5swmkCEguqIQ/" target="_blank">Figma</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026. Dibuat di Medan, Indonesia.</span>
+    <div class="footer-social">
+      <a href="https://github.com/marianapurba2005-cmd" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+      <a href="https://www.instagram.com/marmaria_24" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ PAGE: KONTAK ═══ -->
+<div class="page" id="page-contact">
+  <div class="hero" style="grid-template-columns:1fr 1fr;">
+    <div class="hero-text">
+      <p class="hero-eyebrow fade-in">Hubungi Saya</p>
+      <h1 class="fade-in">Sapa <strong>Saya.</strong></h1>
+      <p class="fade-in" style="max-width:540px">Terbuka untuk kolaborasi, proyek freelance, magang, maupun diskusi seputar desain dan teknologi. Silakan hubungi saya melalui salah satu saluran komunikasi di bawah ini.</p>
+    </div>
+    <div class="hero-char fade-in">
+      <div class="blob-wrap blob-sm">
+        <svg class="blob-svg" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <path fill="var(--theme)">
+            <animate attributeName="d" dur="7s" repeatCount="indefinite"
+              values="M160,22 C218,6 298,60 316,132 C334,204 306,290 244,320 C182,350 94,342 56,280 C18,218 12,136 42,78 C72,20 102,38 160,22Z;
+                      M170,18 C230,2 316,62 328,138 C340,214 302,300 238,324 C174,348 86,332 52,268 C18,204 20,118 56,68 C92,18 110,34 170,18Z;
+                      M160,22 C218,6 298,60 316,132 C334,204 306,290 244,320 C182,350 94,342 56,280 C18,218 12,136 42,78 C72,20 102,38 160,22Z"
+              calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          </path>
+        </svg>
+        <img src="profil 4.jpg" alt="">
+        </div>
+    </div>
+  </div>
+
+  <section class="fade-in">
+    <div class="contact-list">
+      <a class="contact-item" href="https://wa.me/6283891972770" target="_blank" rel="noopener">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <div><div class="contact-label">WhatsApp</div><div class="contact-value">+62 838-9197-2770</div></div>
+      </a>
+      <a class="contact-item" href="mailto:marianapurba2005@gmail.com">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="contact-label">Email</div><div class="contact-value">marianapurba2005@gmail.com</div></div>
+      </a>
+      <a class="contact-item" href="https://www.instagram.com/marmaria_24" target="_blank" rel="noopener">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div><div class="contact-label">Instagram</div><div class="contact-value">@marmaria_24</div></div>
+      </a>
+      <a class="contact-item" href="https://github.com/marianapurba2005-cmd" target="_blank" rel="noopener">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+        <div><div class="contact-label">GitHub</div><div class="contact-value">marianapurba2005-cmd</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026. Dibuat di Medan, Indonesia.</span>
+    <div class="footer-social">
+      <a href="https://github.com/marianapurba2005-cmd" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+    </div>
+  </footer>
+</div>
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const pageThemes = { home:'theme-home', work:'theme-work', about:'theme-about', projects:'theme-projects', contact:'theme-contact' };
+let currentPage = 'home';
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (!target) return;
+  target.classList.add('active');
+  Object.values(pageThemes).forEach(t => document.body.classList.remove(t));
+  document.body.classList.add(pageThemes[name] || 'theme-home');
+  document.querySelectorAll('nav.main-nav a').forEach(a => { a.classList.toggle('active', a.dataset.page === name); });
+  window.scrollTo({ top:0, behavior:'instant' });
+  currentPage = name;
+  setTimeout(initFadeIns, 50);
+  if (name === 'work') setTimeout(animateSkills, 200);
+  document.getElementById('scrollHint').classList.remove('hidden');
+}
+
+function openMenu() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMenu() { document.getElementById('mobileNav').classList.remove('open'); }
+
+window.addEventListener('scroll', () => {
+  const hint = document.getElementById('scrollHint');
+  if (window.scrollY > 80) hint.classList.add('hidden'); else hint.classList.remove('hidden');
+  const page = document.getElementById('page-' + currentPage);
+  if (!page) return;
+  const total = page.scrollHeight - window.innerHeight;
+  const pct = total > 0 ? Math.min(window.scrollY / total, 1) : 0;
+  document.getElementById('progressBar').style.transform = `scaleX(${pct})`;
+}, { passive:true });
+
+function initFadeIns() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.page.active .fade-in').forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+
+function animateSkills() {
+  document.querySelectorAll('.page.active .skill-fill').forEach(bar => {
+    const w = bar.dataset.width || '50%';
+    bar.style.transform = `scaleX(${parseFloat(w)/100})`;
+  });
+}
+
+// Photo slot upload
+function loadPhotoSlot(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const slot = input.closest('.tl-photo-slot');
+    const frame = slot ? slot.querySelector('.tl-photo-frame') : input.parentElement;
+    frame.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = e.target.result;
+    img.alt = '';
+    frame.appendChild(img);
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// Certificate data
+const certIcons = {
+  microsoft: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+  sdg1: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',
+  sdg2: '<svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>',
+  speaking: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  comftik: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg>',
+};
+const certData = {
+  microsoft: { name:'Microsoft Office Specialist Excel 2019', issuer:'Microsoft', filename:'microsoft.jpg' },
+  sdg1: { name:"SDG's Keragaman Sosial", issuer:'SDG Academy Indonesia', filename:'sdg-keragaman.jpg' },
+  sdg2: { name:"SDG's Kualitas Pendidikan", issuer:'SDG Academy Indonesia', filename:'sdg-pendidikan.jpg' },
+  speaking: { name:'Young Speaker International & National', issuer:'PT. Bicara Official Indonesia', filename:'young-speaker.jpg' },
+  comftik: { name:'Finalis 5 Terbaik COMFTIK', issuer:'Universitas Satya Terra Bhinneka', filename:'comftik.jpg' },
+};
+
+// Certificate photos storage
+const certPhotos = {};
+let currentCertKey = null;
+
+function showCert(key) {
+  currentCertKey = key;
+  const cert = certData[key];
+  if (!cert) return;
+  document.getElementById('certModalLabel').textContent = cert.name;
+  const body = document.getElementById('certModalBody');
+  if (certPhotos[key]) {
+    body.innerHTML = `<img src="${certPhotos[key]}" class="cert-modal-img" alt="${cert.name}">`;
+  } else {
+    body.innerHTML = `
+      <div class="cert-placeholder">
+        <div class="cert-placeholder-icon">${certIcons[key] || ''}</div>
+        <h3>${cert.name}</h3>
+        <p style="margin-top:.5rem;">${cert.issuer}</p>
+        <div class="cert-placeholder-filename">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          Letakkan <code>${cert.filename}</code> di folder ini, atau unggah melalui tombol di bawah
+        </div>
+      </div>`;
+  }
+}
+
+function uploadCertPhoto(input) {
+  if (!input.files || !input.files[0] || !currentCertKey) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    certPhotos[currentCertKey] = e.target.result;
+    showCert(currentCertKey);
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initFadeIns();
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.style.backdropFilter = window.scrollY > 20 ? 'blur(12px)' : 'none';
+    header.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.85)' : 'transparent';
+    header.style.borderBottom = window.scrollY > 20 ? '1px solid rgba(0,0,0,0.06)' : 'none';
+  }, { passive:true });
+});
+</script>
+</body>
+</html>
